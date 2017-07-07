@@ -24,14 +24,22 @@ Open a command prompt, you'll want to run one of the following commands, dependi
 
 _Note although there are 32-bit instructions, the official Windows installer is 64-bit only.  There is no supported 32-bit version of Chaskis for Windows, you'll need to compile it yourself._
 
-# 3. Edit the now boot-strapped default configuration in your favorite text editor (e.g. Notepad, Notepad++, GVim, etc).  They are all XML files.  Each file has instructions inside on how to properly configure the main Chaskis config and the various plugins.
+# 3. Configure
+
+Edit the now boot-strapped default configuration in your favorite text editor (e.g. Notepad, Notepad++, GVim, etc).  They are all XML files.  Each file has instructions inside on how to properly configure the main Chaskis config and the various plugins.
 
 # 4. Start the service.
 Hit the "Start" button and type "Services".
 
+![startmenu.png](https://files.shendrick.net/projects/chaskis/doc/media/startmenu.png)
+
 Hit the "Services" option.  You will be greeted with this screen:
 
+![services.png](https://files.shendrick.net/projects/chaskis/doc/media/services.png)
+
 Right click on the "Chaskis" service and hit "Properties".  You will be greeted by this screen:
+
+![chaskisservice.png](https://files.shendrick.net/projects/chaskis/doc/media/chaskisservice.png)
 
 By default, the service is stopped.  To start Chaskis when Windows boots, change "Startup Type" from "Manual" to "Automatic (Delayed Start)" or "Automatic"; depending on which is best for your setup.
 
@@ -39,6 +47,12 @@ If you wish to run Chaskis as the Local System Account, you are done here.
 
 If you wish to run Chaskis under a separate user account, go to the "Log On" tab.  You will be greeted with this screen:
 
-Hit the "This Account" radio bubble and then the "Browse..." button.  Type in the user name you wish to run as an hit the "Check Names" button.  If the user was found correctly, you'll see the text change by being underlined (see below).  Hit okay on this window.  You will then need to give the user's password in the "Password" and "Confirm Password" fields.  Hit Ok.
+![logon.png](https://files.shendrick.net/projects/chaskis/doc/media/logon.png)
+
+Hit the "This Account" radio bubble and then the "Browse..." button.  Type in the user name you wish to run as an hit the "Check Names" button.  If the user was found correctly, you'll see the text change by being underlined (see below).
+
+![selectuser.png](https://files.shendrick.net/projects/chaskis/doc/media/selectuser.png)
+
+Hit okay on this window.  You will then need to give the user's password in the "Password" and "Confirm Password" fields.  Hit Ok.
 
 Congratulations!  Chaskis is now configured to run as a Windows service!
