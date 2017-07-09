@@ -10,6 +10,8 @@ Even if it doesn't appear as though a plugin you want exists, you could retrofit
 
 The easiest way to get started on writing a plugin is to create a Visual Studio or Mono Develop C# Class Library project.  Then, use NuGet to add a reference to the [ChaskisCore](https://www.nuget.org/packages/ChaskisCore/) library.  ChaskisCore contains all the handler (see below) classes and the IPlugin Interface.
 
+Chaskis uses .NET 4.5.  You should set your Class Library to use the same run-time.
+
 # 2. Implement the IPlugin interface.
 
 You must implement the IPlugin interface for one class in your Class Library project.  You *could* implement the IPlugin interface on multiple classes if you wanted, but that means you have multiple plugins in one assembly, which may not be desired.
