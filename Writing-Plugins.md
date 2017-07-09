@@ -166,6 +166,6 @@ You may want to Bootstrap a Chaskis Root somewhere convenient by running ```Chas
 
 Open IrcConfig.xml in your newly bootstrapped Chaskis Root and configure the IRC settings.  Instructions are inside the file.  Then, open PluginConfig.xml.  Add a new assembly tag, and set the path attribute to the absolute path to your plugin dll.  While developing your plugin, it might make sense to point this to the outputted .dll when you compile.
 
-Now, run Chaskis.exe without the ```--bootstrap``` command to have the bot attempt to join the IRC channel with the information you provided it in IrcConfig.xml.  If your Chaskis Root is not in the default location, you'll want to point to that with the ```---chaskisroot``` parameter.
+Now, run Chaskis.exe without the ```--bootstrap``` command to have the bot attempt to join the IRC channel with the information you provided it in IrcConfig.xml.  If your Chaskis Root is not in the default location, you'll want to point to that with the ```--chaskisroot``` parameter.
 
 Open up your favorite IRC client and see if your bot joins.  Test it out by throwing commands at it and see if it responds correctly.  If its successful, congratulations!  You successfully wrote a Chaskis plugin!
