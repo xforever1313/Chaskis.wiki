@@ -143,22 +143,27 @@ When you install the plugin, you'll want to create a folder for your plugin in t
 
 If your bot requires configuration, you should put sample, default configuration files in ```C:\Program Files\Chaskis\SampleConfig\Plugins\YourPlugin\``` on Windows, or ```/usr/lib/Chaskis/SampleConfig/Plugins/YourPlugin/``` on Linux.  What this does is when a user does a Chaskis Bootstrap to a directory to turn it into their Chaskis Root, any file that lives in the SampleConfig folder that starts with "Sample" gets copied over the Chaskis Root directory.  "Sample" is removed from the start of the file name.  For example, if your sample default configuration was called "SampleMyConfig.xml", it will be copied over as "MyConfig.xml".  The user of your plugin will then edit MyConfig.xml in the Chaskis Root directory to configure the Plugin for their use.
 
-4.  **Tell Chaskis to load the plugin**
+# 5. Test
 
-    Inside of your users Application data (/home/userName/.config/Chaskis on Linux or c:\Users\userName\AppData\Roaming\Chaskis on Windows), open the PluginConfig.xml.  Add a new assembly tag, and the path is the absolute path to your plugin dll.  Typically, plugins go in AppData/Chaskis/Plugins/PluginName.
+You should probably test to make sure your plugin actually works.  To do this, install Chaskis by either compiling it from source or grabbing a binary from [here](https://github.com/xforever1313/Chaskis/releases).
 
-5.  **Test**
+Chaskis can be run as a service, but a service is annoying to get Console.out or Console.Error.  Therefore, we include a handy command-line version of Chaskis.exe for debugging purposes.  This is located in ```C:\Program Files\Chaskis\bin\Chaskis.exe``` on Windows or ```/usr/bin/chaskis``` on Linux.  If you do not wish to load the default Chaskis Root located in AppData, you can change those over the command line.  You can also set if you want to abort the process if your plugin fails to load, or try to continue.
 
-    Chaskis can be run as a service, but a service is annoying to get Console.out or Console.Error.  Therefore, we include a handy command-line version of Chaskis located in Chaskis/Chaskis for debugging purposes.  If you do not wish to load the default IRC or plugin config in AppData, you can change those over the command line.  You can also set if you want to abort the process if your plugin fails to load, or try to continue.
+```
+Chaskis IRC Bot Help:
+--help, -h, /?    --------  Prints this message and exits.
+--version         --------  Prints this message and exits.
+--chaskisroot=xxx  -------- The chaskis root, where to find the chaskis config files.
+                            Default is in AppData.
+                            If --bootstrap is passed in, location of where to bootstrap.
+--bootstrap --------------  Puts default configuration in this area.
+                            Default is in AppData if --chaskisroot is not specified.
+--failOnBadPlugin=yes|no -  Whether or not to fail if a plugin load fails.
+                            Defaulted to no.
+```
 
-    ```
-    Chaskis IRC Bot Help:
-    --help, -h, /?    --------  Prints this message and exits.
-    --version         --------  Prints the version and exits.
-    --configPath=xxx  --------  The IRC config xml file to use.
-                                Default is in AppData.
-    --pluginConfigPath=xxx ---  The plugin config xml file to use.
-                                Default is in AppData.
-    --failOnBadPlugin=yes|no -  Whether or not to fail if a plugin load fails.
-                                Defaulted to no.
-    ```
+You may want to Bootstrap a Chaskis Root somewhere convenient by running ```Chaskis.exe --bootstrap --chaskisroot=yourPath```.  If you do not specify ```--chaskisroot``` with the ```--bootstrap``` argument, it will end up in ```C:\Users\You\AppData\Chaskis``` on Windows or ```/home/you/.config/Chaskis``` on Linux.
+
+Open IrcConfig.xml in your newly bootstrapped Chaskis Root (or where ever you and configure the IRC settings.  Then, open PluginConfig.xml.  Add a new assembly tag, and set the path attribute to the absolute path to your plugin dll.  While developing your plugin, it might make sense to point this to the outputted .dll when you compile.
+
+Open up your favorite IRC client and see if your bot joins.  Test it out by throwing commands at it and see if it responds correctly.  If its successful, congratulations!  You successfully wrote a Chaskis plugin!
