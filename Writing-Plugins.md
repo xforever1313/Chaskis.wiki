@@ -137,6 +137,12 @@ _Note, for all handlers you can also pass in a delegate instead of a function po
       
 Fired for ALL received IRC messages, regardless of structure.  Useful when looking for raw IRC commands.
 
+# 4. Where to install files
+
+When you install the plugin, you'll want to create a folder for your plugin in the Chaskis plugin directory.  On Windows, this is located in ```C:\Program Files\Chaskis\Plugins\YourPlugin\``` while on Linux, this is located in ```/usr/lib/Chaskis/Plugins/YourPlugin/```.  Your Plugin Assembly and any DLLS it depends on should go in the YourPlugin folder.  Do **NOT** copy ChaskisCore.dll into this folder, as it lives elsewhere. 
+
+If your bot requires configuration, you should put sample, default configuration files in ```C:\Program Files\Chaskis\SampleConfig\Plugins\YourPlugin\``` on Windows, or ```/usr/lib/Chaskis/SampleConfig/Plugins/YourPlugin/``` on Linux.  What this does is when a user does a Chaskis Bootstrap to a directory to turn it into their Chaskis Root, any file that lives in the SampleConfig folder that starts with "Sample" gets copied over the Chaskis Root directory.  "Sample" is removed from the start of the file name.  For example, if your sample default configuration was called "SampleMyConfig.xml", it will be copied over as "MyConfig.xml".  The user of your plugin will then edit MyConfig.xml in the Chaskis Root directory to configure the Plugin for their use.
+
 4.  **Tell Chaskis to load the plugin**
 
     Inside of your users Application data (/home/userName/.config/Chaskis on Linux or c:\Users\userName\AppData\Roaming\Chaskis on Windows), open the PluginConfig.xml.  Add a new assembly tag, and the path is the absolute path to your plugin dll.  Typically, plugins go in AppData/Chaskis/Plugins/PluginName.
