@@ -1,14 +1,20 @@
-Chaskis is completely plugin powered.
+Chaskis is completely plugin powered.  Plugins can be as simple as yelling at a user when they type in all [caps](https://github.com/xforever1313/Chaskis/tree/master/Chaskis/Plugins/CapsWatcher) to as complex of grabbing an [RSS Feed](https://github.com/xforever1313/Chaskis/tree/master/Chaskis/Plugins/RssBot) and posting updates to the IRC channel.  This page shows the steps of how to create your own plugin.
 
+# 0. Does your plugin already exist?
 
-1. **Install Chaskis**
+The first thing to do before writing a plugin is take a peek and see if the plugin you want to write does not already exist.  Take a peek at the Plugins included with Chaskis first [https://github.com/xforever1313/Chaskis/tree/master/Chaskis/Plugins](here).
 
-    To write plugins, the easiest way is to clone this repo.  Then, clone the submodule SethCS,  Once cloned, go into the install directory.  There is a Python script called "BuildInstall.py"  Go ahead and run it.  This will install Chakis and the plugins to your Application Data if on Windows, or ~/.config on Linux.  
-    Next, make a new Visual Studio or MonoDevelop project.  Select "Class Library" as the type.  Chaskis is currently set for .NET 4.5, so you should pick the same.  Then, add a reference to ChaskisCore.dll from its installed location in AppData/Chaskis/bin/.  Now you are ready to write your plugin!
+Even if it doesn't appear as though a plugin you want exists, you could retrofit one of the default Plugins to do your desired task for you without writing any code.  For example, if you want to write a bot that will always give a canned response when a user types a specific command, [XmlBot](https://github.com/xforever1313/Chaskis/tree/master/Chaskis/Plugins/XmlBot) would probably get the job done.  Meanwhile, if you want to post something to the channel at an interval, you could use [RssBot](https://github.com/xforever1313/Chaskis/tree/master/Chaskis/Plugins/RssBot) and post to an RSS feed you control to have the bot post for you.
 
-2. **Implement the IPlugin interface.**
+# 1. Install ChaskisCore
 
-    You must implement the IPlugin interface for one (and only one) class in your plugin.  The IPluin interface has a few things you need to implement.
+The easiest way to get started on writing a plugin is to create a Visual Studio or Mono Develop C# Class Library project.  Then, use NuGet to add a reference to the [ChaskisCore](https://www.nuget.org/packages/ChaskisCore/) library.  ChaskisCore contains all the handler (see below) classes and the IPlugin Interface.
+
+# 2. Implement the IPlugin interface.
+
+You must implement the IPlugin interface for one class in your Class Library project.  You *could* implement the IPlugin interface on multiple classes if you wanted, but that means you have multiple plugins in one assembly, which may not be desired.
+
+The IPlugin interface has a few things you need to implement.
 
     * SourceCodeLocation
       The location of your source code (e.g. GitHub).  When someone asks the bot !botname source yourplugin, it will return this string.
