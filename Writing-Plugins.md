@@ -40,7 +40,7 @@ If something bad happens during Init(), such as a config file missing or an exte
 
 When a users asks the bot ```!botname help yourplugin arg1 arg2```, this function is called.  You'll get a way to write to the IRC channel via the passed in IIrcWriter, and get information about the IRC message the triggered the bot.  Arguments are also passed in.  ```!botname help yourplugin```` are NOT passed into the args array, but everything else after (separated by whitespace) is.
 
-* ## GetHandlers WelcomeBot Plugin
+* ## GetHandler
 
 Returns all the event handlers your plugin has.  This gets returned as an IList.  Your Init function needs to populate a list of event handlers that this function should return.  See below for more information about handlers.
 
