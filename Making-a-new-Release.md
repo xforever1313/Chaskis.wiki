@@ -19,4 +19,13 @@ isInstaller.msi.sha256```
   * Upload the .msi to the server located at https://files.shendrick.net/projects/chaskis/releases/VERSION/ChaskisInstaller.msi
   * Also upload the sha256 file to the same directory at the server.
   * Ensure the checksums match by running ```sha256sum ChaskisInstaller.msi``` on the server.
-  * Commit.
+  * Commit and push.
+  * Open AppVeyor at [https://ci.appveyor.com/project/xforever1313/chaskis](https://ci.appveyor.com/project/xforever1313/chaskis).  Download both chaskis.0.3.0.nupkg and ChaskisCore.0.3.0.nupkg
+  * Go to the download location, and run ```choco install chaskis -s .\``` as admin in powershell.  Make sure everything was installed in the right location.
+  * Uninstall chaskis by running ```choco uninstall chaskis```.  Make sure everything was uninstalled.
+  * Upload ChaskisCore.x.y.x.nupkg to Nuget (if it was updated).
+  * Upload chaskis.0.3.0.nupkg to Chocolately
+  * Upload PKGBUILD to AUR
+  * Tag Release in GIT.
+  * Make announcement on GitHub.
+  * Update Social Media.
