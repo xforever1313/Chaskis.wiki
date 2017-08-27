@@ -23,9 +23,11 @@ isInstaller.msi.sha256```
   * Open AppVeyor at [https://ci.appveyor.com/project/xforever1313/chaskis](https://ci.appveyor.com/project/xforever1313/chaskis).  Download both chaskis.0.3.0.nupkg and ChaskisCore.0.3.0.nupkg
   * Go to the download location, and run ```choco install chaskis -s .\``` as admin in powershell.  Make sure everything was installed in the right location.
   * Uninstall chaskis by running ```choco uninstall chaskis```.  Make sure everything was uninstalled.
+  * Tag Release in GIT.
+  * Update PKGBUILD bu downloading https://github.com/xforever1313/Chaskis/archive/VERSION.tar.gz.  Get the sha256sum of it, and put it in the "sha256sums" in PKGBUILD
+  * Log into an arch linux system, make the package by running "makepkg" in the directory of the PKGBUILD file in git.
   * Upload ChaskisCore.x.y.x.nupkg to Nuget (if it was updated).
   * Upload chaskis.0.3.0.nupkg to Chocolately
-  * Upload PKGBUILD to AUR
-  * Tag Release in GIT.
+  * Upload PKGBUILD to AUR.
   * Make announcement on GitHub.
   * Update Social Media.
