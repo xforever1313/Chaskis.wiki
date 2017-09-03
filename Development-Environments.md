@@ -5,7 +5,7 @@ These are instructions on how to set up your environment for development:
 # Linux
 
 ## Arch
-* *nuget* - For getting packages Chaskis uses
+* *nuget* - For getting packages Chaskis dependencies
 * *git* - Getting the source code
 * *mono* - For running and compiling source code with xbuild (xbuild appears to be included with mono).
 
@@ -15,7 +15,7 @@ To create a package, you must install the following:
 ## Fedora
 
 You need to install the following packages:
-* **nuget** - For getting packages Chaskis uses
+* **nuget** - For getting packages Chaskis dependencies
 * **git** - Getting the source code
 * **mono-devl** - For compiling the source code with xbuild.
 
