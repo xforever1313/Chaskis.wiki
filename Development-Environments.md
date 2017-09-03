@@ -19,7 +19,8 @@ You need to install the following packages:
 * **git** - Getting the source code
 * **mono-devl** - For compiling the source code with xbuild.
 
-To create the RPM package, you must install the following:
-* **rpmlint** - Ensure there are no typos or syntax errors in the spec file
-* **fedora-packager** - To build an RPM package.
+To create the RPM package, you must do the following:
+* Install **rpmlint** - Ensure there are no typos or syntax errors in the spec file
+* Install **fedora-packager** - To build an RPM package.
+* Add yourself to the mock group ```usermod -a -G mock yourusername```
 * _source:_ [https://fedoraproject.org/wiki/How_to_create_an_RPM_package](https://fedoraproject.org/wiki/How_to_create_an_RPM_package)
