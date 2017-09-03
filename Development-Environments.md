@@ -19,6 +19,10 @@ You need to install the following packages:
 * **git** - Getting the source code
 * **mono-devl** - For compiling the source code with xbuild.
 
+You may need to sync your certs if Nuget fails due to ```routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED```
+* ```sudo cert-sync /etc/pki/tls/certs/ca-bundle.crt```
+* _Source_: [https://www.pokorra.de/2017/04/mono-problems-with-certificates-for-using-nuget/](https://www.pokorra.de/2017/04/mono-problems-with-certificates-for-using-nuget/)
+
 To create the RPM package, you must do the following:
 * Install **rpmlint** - Ensure there are no typos or syntax errors in the spec file
 * Install **fedora-packager** - To build an RPM package.
