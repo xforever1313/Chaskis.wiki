@@ -2,6 +2,7 @@ These are the steps for making a new release.
 
   * Update ChaskisCore version if needed (currently located in Chaskis/ChaskisCore/IrcBot.cs under VersionString).
   * Update Chaskis version (ALWAYS need to do this.  Located in Chaskis/Chaskis/Chaskis.cs under VersionStr).
+  * Update ALL touched plugins since the previous release accordingly.
   * Generate new GUID for Chaskis/Install/windows/Product.wxs.template.  Update the Product ID.
   * Run template.ps1 in the root directory.
   * Open ChaskisInstaller.sln
