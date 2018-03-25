@@ -26,7 +26,8 @@ isInstaller.msi.sha256```
   * Uninstall chaskis by running ```choco uninstall chaskis```.  Make sure everything was uninstalled.
   * Tag Release in GIT.
   * Update PKGBUILD bu downloading https://github.com/xforever1313/Chaskis/archive/VERSION.tar.gz.  Get the sha256sum of it, and put it in the "sha256sums" in PKGBUILD
-  * Log into an arch linux system, make the package by running "makepkg" in the directory of the PKGBUILD file in git.
+  * Log into an arch linux system, make the package by running "makepkg" in the directory of the PKGBUILD file in git to ensure it works as expected.
+  * Copy the PKGBUILD file to the chaskis-aur repo.  Run ```makepkg --printsrcinfo > .SRCINFO```.  Commit and push to the AUR.
   * Upload ChaskisCore.x.y.x.nupkg to Nuget (if it was updated).
   * Upload chaskis.0.3.0.nupkg to Chocolately
   * Upload PKGBUILD to AUR.
