@@ -23,6 +23,7 @@ These are the steps for making a new release.
 
 ## Debian
   * Pull the latest.
+  * Run ```scons unit_test``` and ```scons regression_test``` to ensure the build works correctly.
   * Run ```scons install save_checksum=1```, this will build the .deb file.
   * Run ```scons template``` so arch's PKGBUILD and Fedora's spec files get updated
   * Command and push.
