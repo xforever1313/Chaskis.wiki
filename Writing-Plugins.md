@@ -76,7 +76,11 @@ private static void JoinMessage( IIrcWriter writer, IrcResponse   response )
 }
   
 // Some other function somewhere else
-JoinHandler handler = new JoinHandler( JoinMessage );
+JoinHandlerConfig config = new JoinHandler
+{
+    JoinAction = JoinMessage
+};
+JoinHandler handler = new JoinHandler( config );
   
 // at some point, add handler to your internal handler list   that is returned when GetHandlers() is called.
 ```
@@ -99,7 +103,11 @@ private static void PartMessage( IIrcWriter writer, IrcResponse response )
 }
   
 // Some other function somewhere else
-PartHandler handler = new PartHandler( PartMessage );
+PartHandlerConfig config = new PartHandlerConfig
+{
+    PartAction = PartMessage
+};
+PartHandler handler = new PartHandler( config );
   
 // at some point, add handler to your internal handler list   that is returned when GetHandlers() is called.
 ```
@@ -110,7 +118,7 @@ A good example of Join and Part handlers being used in a plugin is the [WelcomeB
 
 This fires whenever someone sends a PRIVMSG to either your bot directly, or the channel the bot is in.  This one is a tad more complicated to set up than the join or part handlers, but is still straight forward.
 
-When constructing a message handler, you will need to pass in a few arguments.  The first is a regex that your bot will look for that will fire the passed-in action.  For example, if you want your bot to respond with "Hello, World" when a user types "!hello", pass in "!hello" to this function.  The next argument is the action that will fire if the regex matches.  See below for the action that will send "Hello, World" to the channel.
+When constructing a message handler, you will need to pass in a MessageHandlerConfig object, which has a few properties you need to specify.  The first is a regex that your bot will look for that will fire the passed-in action.  For example, if you want your bot to respond with "Hello, World" when a user types "!hello", pass in "!hello" to this function.  The next property is the action that will fire if the regex matches.  See below for the action that will send "Hello, World" to the channel.
 
 ```c#
 /// <summary>
@@ -127,11 +135,13 @@ private static void HelloMessage( IIrcWriter writer,   IrcResponse response )
 }
 ```
 
-The next argument is a cooldown.  This is defaulted to zero.  This is the number of seconds the bot will wait before firing the action since it received a message that previously fired the action.  For example, if this is set to 5, if user A sends "!hello" the bot will respond with "Hello, World!".  However, 2 seconds later, user A sends it again, the cool down hasn't passed yet, so the bot ignores the line.
+The next property is a cooldown.  This is defaulted to zero.  This is the number of seconds the bot will wait before firing the action since it received a message that previously fired the action.  For example, if this is set to 5, if user A sends "!hello" the bot will respond with "Hello, World!".  However, 2 seconds later, user A sends it again, the cool down hasn't passed yet, so the bot ignores the line.
 
-The next option is ResponseOptions.  Set this to RespondOnlyToPMs if you want the bot to only respond to Private Messages, not messages that appear in channels.  RespondOnlyToChannel should be turned on if you want the bot to only respond to messages that appear in the channel it is in.  RespondToBoth responds to both private messages and messages in the channel.
+The next property is ResponseOptions.  Set this to RespondOnlyToPMs if you want the bot to only respond to Private Messages, not messages that appear in channels.  RespondOnlyToChannel should be turned on if you want the bot to only respond to messages that appear in the channel it is in.  RespondToBoth responds to both private messages and messages in the channel.
 
-The last option is whether or not the bot will respond to itself.  This is typically set to false.  If set to true, you run the risk of the bot ending up in an endless loop since it keeps responding to itself.  Set to true carefully.
+The next property is RegexOptions.  These are used with LineRegex while determining if a message from the server should be fired or not.
+
+The last property is whether or not the bot will respond to itself.  This is typically set to false.  If set to true, you run the risk of the bot ending up in an endless loop since it keeps responding to itself.  Set to true carefully.
 
 _Note, for all handlers you can also pass in a delegate instead of a function pointer._
 
