@@ -7,7 +7,7 @@ These are instructions on how to set up your environment for development:
 ## Arch
 * *nuget* - For getting packages Chaskis dependencies
 * *git* - Getting the source code
-* *mono* - For running and compiling source code with xbuild (xbuild appears to be included with mono).
+* *dotnet-sdk* - For running and compiling source code.
 
 To create a package, you must install the following:
 * **pacman** - for makepkg... although pacman should be included with your install.  If not, how is Arch working 0_0.
@@ -17,7 +17,7 @@ To create a package, you must install the following:
 You need to install the following packages:
 * **nuget** - For getting packages Chaskis dependencies
 * **git** - Getting the source code
-* **mono-devl** - For compiling the source code with xbuild.
+* **dotnet core SDK**
 
 You may need to sync your certs if Nuget fails due to ```routines:OPENSSL_internal:CERTIFICATE_VERIFY_FAILED```
 * ```sudo cert-sync /etc/pki/tls/certs/ca-bundle.crt```
